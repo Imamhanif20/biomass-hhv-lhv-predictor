@@ -13,8 +13,8 @@ An end-to-end **Chemical Engineering & Explainable Machine Learning** pipeline f
 
 Accurate calorific value estimation is fundamental for sizing gasifiers, combustion boilers, and Waste-to-Energy (WTE) plants:
 
-- **Higher Heating Value ($\text{HHV}$, Gross Calorific Value)**: Total heat released during complete stoichiometric combustion when all product water ($\text{H}_2\text{O}$) is condensed back to the liquid state at $25\ ^\circ\text{C}$, recovering the latent heat of vaporization ($h_{fg} = 2.442\ \text{MJ/kg}$). Bomb calorimetry measures $\text{HHV}$ (typically reported on a dry basis, $\text{HHV}_{\text{db}}$).
-- **Lower Heating Value ($\text{LHV}$, Net Calorific Value)**: The actual recoverable thermal energy in industrial reactors where flue gases exit above the condensation dew point of water vapor. Computing $\text{LHV}$ on an *as-received* basis ($\text{LHV}_{\text{ar}}$) requires deducting the latent enthalpy lost both to **free feedstock moisture ($M$)** and **combustion-formed water** from elemental hydrogen ($H_{\text{db}}$).
+- **Higher Heating Value ($\text{HHV}$, Gross Calorific Value)**: Total heat released during complete stoichiometric combustion when all product water (H2O) dikondensasikan kembali menjadi wujud cair pada suhu 25 derajat Celsius, sehingga memulihkan kalor laten penguapan (hfg = 2,442 MJ/kg).
+- **Lower Heating Value ($\text{LHV}$, Net Calorific Value)**: The actual recoverable thermal energy in industrial reactors where flue gases exit above the condensation dew point of water vapor. Computing LHV on an as-received basis (LHV ar) requires deducting the latent enthalpy lost both to free feedstock moisture (M) and combustion-formed water from elemental hydrogen (H db).
 
 While laboratory **Proximate Analysis** (`FC`, `VM`, `Ash`) is rapid and inexpensive, **Ultimate Analysis** (`C`, `H`, `O`, `N`, `S`) requires specialized CHNS-O elemental analyzers. This project systematically evaluates ML models across proximate-only, ultimate-only, and combined feature scenarios against classical empirical correlations.
 
