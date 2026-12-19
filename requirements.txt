@@ -1,0 +1,11 @@
+python-docx
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+shap
+matplotlib
+seaborn
+joblib
+streamlit

@@ -1,0 +1,9 @@
+Feature,Feature_Label,Mean_Abs_SHAP_MJ_kg,Max_Positive_SHAP_MJ_kg,Min_Negative_SHAP_MJ_kg,Correlation_Feature_vs_SHAP,Thermodynamic_Direction
+C,C (wt%),0.6035,1.6069,-4.5642,1.0,Positif (Meningkatkan HHV)
+FC,FC (wt%),0.3781,2.0395,-1.4785,1.0,Positif (Meningkatkan HHV)
+VM,VM (wt%),0.3719,0.9498,-2.9231,1.0,Positif (Meningkatkan HHV)
+Ash,Ash (wt%),0.3502,0.3998,-3.7893,-1.0,Negatif (Menurunkan HHV)
+O,O (wt%),0.238,1.7888,-0.7643,-1.0,Negatif (Menurunkan HHV)
+N,N (wt%),0.2202,1.7516,-0.2493,1.0,Positif (Meningkatkan HHV)
+H,H (wt%),0.0966,0.3534,-0.8055,1.0,Positif (Meningkatkan HHV)
+S,S (wt%),0.061,0.0501,-0.7122,-1.0,Negatif (Menurunkan HHV)

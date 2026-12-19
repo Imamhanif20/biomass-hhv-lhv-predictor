@@ -1,0 +1,155 @@
+{
+  "random_state": 42,
+  "train_rows": 221,
+  "test_rows": 56,
+  "cv_folds": 5,
+  "selection_criterion": "Lowest 5-Fold Cross-Validation RMSE (CV_RMSE_Mean)",
+  "best_overall_model": {
+    "model_name": "Ridge Regression",
+    "scenario_name": "Skenario C (Gabungan)",
+    "scenario_code": "C_combined",
+    "features": [
+      "FC",
+      "VM",
+      "Ash",
+      "C",
+      "H",
+      "O",
+      "N",
+      "S"
+    ],
+    "best_params": {
+      "alpha": 10.0
+    },
+    "joblib_path": "models/best_hhv_model.joblib",
+    "metrics": {
+      "Scenario": "Skenario C (Gabungan)",
+      "Features": "FC, VM, Ash, C, H, O, N, S",
+      "Model": "Ridge Regression",
+      "CV_R2_Mean": 0.542,
+      "CV_R2_Std": 0.1464,
+      "CV_RMSE_Mean": 1.3504,
+      "CV_RMSE_Std": 0.1894,
+      "CV_MAE_Mean": 1.024,
+      "CV_MAE_Std": 0.1122,
+      "Train_R2": 0.6192,
+      "Train_RMSE": 1.3009,
+      "Train_MAE": 0.9788,
+      "Test_R2": 0.7462,
+      "Test_RMSE": 1.5349,
+      "Test_MAE": 1.0989,
+      "Best_Params": "{\"alpha\": 10.0}"
+    }
+  },
+  "lowest_test_rmse_model": {
+    "model_name": "Linear Regression",
+    "scenario_name": "Skenario B (Ultimat)",
+    "metrics": {
+      "Scenario": "Skenario B (Ultimat)",
+      "Features": "C, H, O, N, S",
+      "Model": "Linear Regression",
+      "CV_R2_Mean": 0.5249,
+      "CV_R2_Std": 0.1609,
+      "CV_RMSE_Mean": 1.3745,
+      "CV_RMSE_Std": 0.1989,
+      "CV_MAE_Mean": 1.0753,
+      "CV_MAE_Std": 0.1044,
+      "Train_R2": 0.5926,
+      "Train_RMSE": 1.3456,
+      "Train_MAE": 1.0457,
+      "Test_R2": 0.7563,
+      "Test_RMSE": 1.5039,
+      "Test_MAE": 1.086,
+      "Best_Params": "default"
+    }
+  },
+  "best_per_scenario": {
+    "A_proximate": {
+      "scenario_name": "Skenario A (Proksimat)",
+      "model_name": "Ridge Regression",
+      "features": [
+        "FC",
+        "VM",
+        "Ash"
+      ],
+      "joblib_path": "models/best_model_A_proximate.joblib",
+      "cv_r2": 0.4638,
+      "cv_rmse": 1.4923,
+      "test_r2": 0.6994,
+      "test_rmse": 1.6702,
+      "test_mae": 1.2147,
+      "best_params": {
+        "alpha": 0.1
+      }
+    },
+    "B_ultimate": {
+      "scenario_name": "Skenario B (Ultimat)",
+      "model_name": "Ridge Regression",
+      "features": [
+        "C",
+        "H",
+        "O",
+        "N",
+        "S"
+      ],
+      "joblib_path": "models/best_model_B_ultimate.joblib",
+      "cv_r2": 0.5254,
+      "cv_rmse": 1.3741,
+      "test_r2": 0.7554,
+      "test_rmse": 1.5066,
+      "test_mae": 1.0895,
+      "best_params": {
+        "alpha": 1.0
+      }
+    },
+    "C_combined": {
+      "scenario_name": "Skenario C (Gabungan)",
+      "model_name": "Ridge Regression",
+      "features": [
+        "FC",
+        "VM",
+        "Ash",
+        "C",
+        "H",
+        "O",
+        "N",
+        "S"
+      ],
+      "joblib_path": "models/best_model_C_combined.joblib",
+      "cv_r2": 0.542,
+      "cv_rmse": 1.3504,
+      "test_r2": 0.7462,
+      "test_rmse": 1.5349,
+      "test_mae": 1.0989,
+      "best_params": {
+        "alpha": 10.0
+      }
+    }
+  },
+  "channiwala_parikh_baseline": {
+    "Scenario": "Baseline Empiris (Teknik Kimia)",
+    "Features": "C, H, S, O, N, Ash",
+    "Model": "Channiwala-Parikh (2002)",
+    "CV_R2_Mean": 0.1921,
+    "CV_R2_Std": 0.3445,
+    "CV_RMSE_Mean": 1.7538,
+    "CV_RMSE_Std": 0.263,
+    "CV_MAE_Mean": 1.254,
+    "CV_MAE_Std": 0.1272,
+    "Train_R2": 0.2931,
+    "Train_RMSE": 1.7725,
+    "Train_MAE": 1.2537,
+    "Test_R2": 0.6698,
+    "Test_RMSE": 1.7506,
+    "Test_MAE": 1.1259,
+    "Best_Params": "Persamaan analitik tetap (tanpa fitting)"
+  },
+  "thermo_lhv_verification_sample": {
+    "material": "Cassava pulp",
+    "actual_HHV_db": 17.51,
+    "predicted_HHV_db": 18.191,
+    "H_db_wt_pct": 7.11,
+    "derived_LHV_db_M0": 16.6395,
+    "derived_LHV_ar_M15": 13.7773
+  }
+}
