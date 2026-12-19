@@ -57,8 +57,9 @@ While laboratory **Proximate Analysis** (`FC`, `VM`, `Ash`) is rapid and inexpen
 ### 3.1. Domain-Driven Mass-Balance Validation (`src/extract_and_clean.py`)
 Starting from **315 raw dry-basis biomass samples** compiled from 30 peer-reviewed sources:
 1. **Cross-Reference Deduplication (`-16 rows`)**: Removed duplicate entries sharing identical numerical proximate/ultimate compositions and $\text{HHV}$ across secondary literature compilations, leaving **299 unique samples**.
-2. **Stoichiometric Basis Conversion (`daf` $\rightarrow$ `db`) on 24 Manure Samples**: Identified 24 livestock manure entries (Ref. `[26]`) where `Ash` was reported on a dry basis (`9.28–30.95 wt% db`) while `VM` and `FC` remained on a *dry ash-free* basis (`VM + FC = 99.99–100.04%`, causing `Ash + VM + FC > 105%`). Exact stoichiometric conversion was applied:
-   $$\text{VM}_{\text{db}} = \text{VM}_{\text{daf}} \times \frac{100 - \text{Ash}_{\text{db}}}{\text{VM}_{\text{daf}} + \text{FC}_{\text{daf}}}, \qquad \text{FC}_{\text{db}} = \text{FC}_{\text{daf}} \times \frac{100 - \text{Ash}_{\text{db}}}{\text{VM}_{\text{daf}} + \text{FC}_{\text{daf}}}$$
+2. **Stoichiometric Basis Conversion (`daf` $\rightarrow$ `db`) on 24 Manure Samples**: Identified 24 livestock manure entries (Ref. `[26]`) where `Ash` was reported on a dry basis (`9.28–30.95 wt% db`) while `VM` and `FC` remained on a *dry ash-free* basis (`VM + FC = 99.99–100.04%`, causing `Ash + VM + FC > 105%`).Exact stoichiometric conversion was applied:
+VM db = VM daf x (100 - Ash db) / (VM daf + FC daf)
+FC db = FC daf x (100 - Ash db) / (VM daf + FC daf)
 3. **Ultimate Mass-Balance Filtering (`-22 rows`)**: Filtered samples whose total `C + H + O + N + S + Ash` fell outside `[90%, 105%]` (18 rows `< 90%` due to unreported as-received moisture or unmeasured inorganic carbonates; 4 rows `> 105%`), rather than forcing proportional rescaling that would distort C/H-to-HHV combustion stoichiometry. This yielded **277 verified dry-basis samples** (`87.94%` retention).
 
 ### 3.2. Multi-Scenario Machine Learning vs. Empirical Baseline (`src/train.py`)
@@ -68,12 +69,14 @@ Starting from **315 raw dry-basis biomass samples** compiled from 30 peer-review
   - **Scenario B (Ultimate Only)**: `C, H, O, N, S`
   - **Scenario C (Combined)**: `FC, VM, Ash, C, H, O, N, S`
 - **Empirical Chemical Engineering Baseline — Channiwala & Parikh (2002)** (*Fuel*, 81, 1051–1063):
-  $$\text{HHV}_{\text{db}}\ (\text{MJ/kg}) = 0.3491C + 1.1783H + 0.1005S - 0.1034O - 0.0151N - 0.0211\text{Ash}$$
+  HHV db (MJ/kg) = 0.3491C + 1.1783H + 0.1005S - 0.1034O - 0.0151N - 0.0211Ash
 
 ### 3.3. Thermodynamic LHV Derivation (`src/thermo.py`)
-Predicted dry-basis $\text{HHV}_{\text{db}}$ is converted to *as-received* Lower Heating Value ($\text{LHV}_{\text{ar}}$) as a function of wet-basis moisture content $M\ (\text{wt\% ar})$ and dry-basis hydrogen $H_{\text{db}}\ (\text{wt\% db})$:
-$$\text{LHV}_{\text{ar}} = \text{HHV}_{\text{db}}\left(1 - \frac{M}{100}\right) - 2.442 \times \left(8.936 \cdot \frac{H_{\text{db}}}{100}\left(1 - \frac{M}{100}\right) + \frac{M}{100}\right)$$
-where $2.442\ \text{MJ/kg}$ is the enthalpy of vaporization of water at $25\ ^\circ\text{C}$ and $8.936\ \text{kg H}_2\text{O}/\text{kg H}$ is the stoichiometric oxidation mass ratio ($M_{\text{H}_2\text{O}} / M_{\text{H}_2}$). Setting $M = 0\%$ yields dry-basis $\text{LHV}_{\text{db}}$.
+Predicted dry-basis HHV db is converted to as-received Lower Heating Value (LHV ar) as a function of wet-basis moisture content M (wt% ar) and dry-basis hydrogen H db (wt% db):
+
+LHV ar = HHV db x (1 - M/100) - 2.442 x [8.936 x (H db/100) x (1 - M/100) + M/100]
+
+where 2.442 MJ/kg is the enthalpy of vaporization of water at 25 derajat Celsius and 8.936 kg H2O/kg H is the stoichiometric oxidation mass ratio (M H2O / M H2). Setting M = 0% yields dry-basis LHV db.
 
 ---
 
@@ -107,7 +110,7 @@ Exact benchmark metrics exported from `outputs/metrics/model_comparison.csv` (so
 
 ![Parity Plot: Best ML Model vs Channiwala-Parikh (2002)](outputs/figures/parity_actual_vs_predicted.png)
 
-1. **Thermodynamic Additivity & Collinearity Control**: Because standard combustion enthalpy is fundamentally linear in elemental mass fractions, $L_2$-regularized **Ridge Regression (Scenario C)** achieves the lowest 5-Fold CV error (`CV RMSE = 1.3504 MJ/kg`) while resolving sum-to-100% multicollinearity between proximate and ultimate components. On the held-out test set, it reduces RMSE by **12.3%** compared to the **Channiwala-Parikh (2002)** correlation (`1.535` vs. `1.751 MJ/kg`) and improves $R^2$ from `0.6698` to `0.7462` with zero systematic residual bias (`Mean Bias = +0.015 MJ/kg`, two-sided $t$-test $p = 0.944$).
+1. **Thermodynamic Additivity & Collinearity Control**: Because standard combustion enthalpy is fundamentally linear in elemental mass fractions, L2-regularized **Ridge Regression (Scenario C)** achieves the lowest 5-Fold CV error (`CV RMSE = 1.3504 MJ/kg`) while resolving sum-to-100% multicollinearity between proximate and ultimate components. On the held-out test set, it reduces RMSE by **12.3%** compared to the **Channiwala-Parikh (2002)** correlation (`1.535` vs. `1.751 MJ/kg`) and improves $R^2$ from `0.6698` to `0.7462` with zero systematic residual bias (`Mean Bias = +0.015 MJ/kg`, two-sided $t$-test $p = 0.944$).
 2. **Explainable AI (SHAP) Verification**:
 
 ![SHAP Summary Plot (Beeswarm)](outputs/figures/shap_summary_beeswarm.png)
@@ -161,5 +164,5 @@ streamlit run app.py
 ```
 
 Open **http://localhost:8501** in your browser to access:
-- **Calculator Tab**: Real-time dry-basis $\text{HHV}_{\text{db}}$ and wet-basis $\text{LHV}_{\text{ar}}$ predictions, Channiwala-Parikh benchmark comparison (`%` delta), automatic mass-balance deviation warnings with one-click **`Normalisasi ke 100%`**, dynamic moisture sensitivity curves, and local per-sample SHAP explanations.
+- **Calculator Tab**: Real-time dry-basis HHV db and wet-basis LHV ar predictions, Channiwala-Parikh benchmark comparison (% delta), automatic mass-balance deviation warnings with one-click Normalisasi ke 100%, dynamic moisture sensitivity curves, and local per-sample SHAP explanations.
 - **Model Performance & SHAP Tab**: Interactive `model_comparison.csv` explorer and 300 DPI diagnostic figures.
